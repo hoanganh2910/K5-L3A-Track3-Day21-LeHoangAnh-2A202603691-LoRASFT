@@ -1,4 +1,3 @@
-<!-- auto --> (bước 1 tự sinh file này; viết phần nhận xét của bạn ở cuối rồi xoá dòng auto)
 # Mask audit · đường tự do · examples/free/orders.jsonl · row ord-0000
 
 ## Phần được tính loss (37 / 122 token)
@@ -36,4 +35,4 @@ cho e đặt bốn cái giày chạy nha, địa chỉ Hải Phòng. giao thư�
 
 ## Nhận xét của bạn
 
-<!-- 3–5 câu: dữ liệu từ đâu, phần nào mang loss và vì sao, benchmark có thật sự held-out không (số overlap). -->
+Dữ liệu orders được sinh từ template trong repo, không chứa thông tin khách hàng thật. Loss chỉ áp dụng lên JSON completion của assistant và token kết thúc; prompt là ngữ cảnh cần thiết để trích xuất, không phải mục tiêu dự đoán. Benchmark dev được tách theo group/template nên các mẫu cùng group không rơi sang train; overlap exact/near/group đều bằng 0. Scorer JSON cho phép key thừa và lấy JSON đầu tiên, vì vậy phản hồi có JSON đúng nhưng kèm văn bản không mong muốn vẫn có thể PASS.
